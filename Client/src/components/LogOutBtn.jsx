@@ -1,0 +1,23 @@
+import React from 'react'
+import { useDispatch } from 'react-redux'
+import { logout } from '../store/authSlice'
+import authApi from '../api/auth.api'
+
+function LogOutBtn() {
+    const dispatch = useDispatch()
+    const logOutHandler = async () => {
+        try {
+          await authApi.logout();
+          dispatch(logout());
+        } catch (error) {
+          console.error(error);
+        }
+    };
+  return (
+    <button onClick={logOutHandler} className="px-4 py-2 bg-red-600 text-white text-sm font-medium rounded-lg hover:bg-red-700 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900 transition-colors">
+        Logout
+    </button>
+  )
+}
+
+export default LogOutBtn
